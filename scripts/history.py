@@ -2,7 +2,8 @@
 """Record each app's versions, with dates (and sizes where we host a copy), in history.json.
 
 history.json: { slug: { version: { "seen": ISO time first recorded, "date": release or snapshot date,
-                                    "bytes": hosted size, "tracked": true if only noted from upstream } } }
+                                    "bytes": hosted size, "tracked": true if only noted from upstream,
+                                    "gone": ISO time we first found the author had taken the version down } } }
 releases.json lists every numbered upstream release (version, tag, date) so the site can say how many exist
 even where we host fewer; apps with no numbered releases are absent.
 Existing entries are kept, so the file grows into a record of how each app changes over time.
@@ -14,13 +15,15 @@ Two sources:
     doesn't is read as dated snapshots of its latest commit (to a path inside the repo if the catalog gives
     `trackPath`, otherwise of the repo as a whole).
   * Apps whose author keeps every version online (`versionUrl`, e.g. https://example.com/use/app/{v}): the versions
-    are read from the author's own page, and no mirror is used even if one still exists.
+    are read from the author's own page, and no mirror is used even if one still exists. An author may later take
+    old versions down: one that their page no longer lists, and whose own page answers 404, is marked `gone`.
 Set FORCE_TRACK=slug1,slug2 to treat those apps as unhosted even while a mirror still exists (for testing).
 """
 import json
 import os
 import re
 import subprocess
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -120,9 +123,22 @@ def fetch(url, method="GET"):
         return None
 
 
+def status(url):
+    """The HTTP status a page answers a HEAD request with, or 0 if it doesn't answer at all."""
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "vibeclones-history"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
 def track_author_pages(app, known):
     """For an app whose author keeps every version online (`versionUrl`, with {v} for the version), read the
-    version list from the author's own page and note each version. Returns how many new entries were added."""
+    version list from the author's own page and note each version, and mark the ones the author has since taken
+    down. Returns how many new entries were added."""
     base = app["versionUrl"].split("{v}")[0]  # e.g. https://getcadcraft.com/use/modelcraft/
     page = fetch(app["official"])
     if not page:
@@ -149,6 +165,20 @@ def track_author_pages(app, known):
                 date = datetime.strptime(lm, "%a, %d %b %Y %H:%M:%S %Z").strftime("%Y-%m-%d")
         known[v] = {"seen": now, "date": date, "tracked": True}
         added += 1
+    # The author may later take old versions down. One their page no longer lists, whose own page answers 404 (or 410),
+    # is marked `gone` the first time we see that, so the site can say it is offline instead of linking a dead page;
+    # if it comes back, the mark goes. Only when the page listed some versions at all: if its layout changes, or it is
+    # an error page, the audit should say that the pages don't open, not have every version quietly marked as taken down.
+    if found:
+        for v, entry in known.items():
+            if v in found:
+                entry.pop("gone", None)
+            else:
+                code = status(base + v)
+                if code in (404, 410):
+                    entry.setdefault("gone", now)
+                elif code == 200:
+                    entry.pop("gone", None)
     return added
 
 
@@ -219,4 +249,5 @@ with open("releases.json", "w", encoding="utf-8") as f:
 with open("history.json", "w", encoding="utf-8") as f:
     json.dump(history, f, indent=1, sort_keys=True)
     f.write("\n")
-print(sum(len(v) for v in history.values()), "versions recorded across", len(history), "apps;", tracked_added, "new from upstream")
+taken_down = sum(1 for versions in history.values() for entry in versions.values() if entry.get("gone"))
+print(sum(len(v) for v in history.values()), "versions recorded across", len(history), "apps;", tracked_added, "new from upstream;", taken_down, "taken down by their authors")

@@ -63,6 +63,10 @@
     "altium-designer": {
       "name": "Altium Designer"
     },
+    "animate": {
+      "name": "Animate",
+      "full": "Adobe Animate"
+    },
     "apple-keynote": {
       "name": "Apple Keynote"
     },
@@ -195,6 +199,9 @@
     "logic-pro": {
       "name": "Logic Pro"
     },
+    "marvelous-designer": {
+      "name": "Marvelous Designer"
+    },
     "matlab": {
       "name": "MATLAB"
     },
@@ -259,9 +266,6 @@
     "pro-tools": {
       "name": "Pro Tools"
     },
-    "procreate": {
-      "name": "Procreate"
-    },
     "qgis": {
       "name": "QGIS"
     },
@@ -299,6 +303,10 @@
     },
     "tekla-structures": {
       "name": "Tekla Structures"
+    },
+    "tinkercad": {
+      "name": "Tinkercad",
+      "full": "Autodesk Tinkercad"
     },
     "typeform": {
       "name": "Typeform"
@@ -570,6 +578,69 @@
       "versions": [],
       "group": "AutoCAD",
       "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "slug": "texturecraft",
+      "name": "TextureCraft",
+      "category": "creative",
+      "type": "Texturing",
+      "clones": [
+        "substance-painter"
+      ],
+      "description": "Open-source 3D texture painting in Rust (ArtCraft): paint materials in layers with masks, bake mesh maps and export textures.",
+      "by": {
+        "name": "ArtCraft",
+        "url": "https://getartcraft.com/"
+      },
+      "source": "https://github.com/storytold/texturecraft",
+      "group": "Substance Painter",
+      "license": "MIT OR Apache-2.0",
+      "latest": null,
+      "versions": []
+    },
+    {
+      "slug": "artcraft-materialcraft",
+      "name": "MaterialCraft",
+      "category": "creative",
+      "type": "Materials",
+      "clones": [
+        "substance-designer"
+      ],
+      "description": "Open-source node-based material designer in Rust (ArtCraft): build procedural materials in a graph, preview them in 2D and 3D, and export the maps.",
+      "by": {
+        "name": "ArtCraft",
+        "url": "https://getartcraft.com/"
+      },
+      "source": "https://github.com/storytold/materialcraft",
+      "group": "Substance Designer",
+      "license": "MIT OR Apache-2.0",
+      "latest": null,
+      "versions": []
+    },
+    {
+      "slug": "anicraft",
+      "name": "AniCraft",
+      "category": "creative",
+      "type": "Animation",
+      "clones": [
+        "animate"
+      ],
+      "description": "Open-source 2D vector animation in Rust (ArtCraft), with a timeline, layers, keyframes, tweens and onion skinning.",
+      "by": {
+        "name": "ArtCraft",
+        "url": "https://getartcraft.com/"
+      },
+      "source": "https://github.com/storytold/anicraft",
+      "group": "Animate",
+      "license": "MIT OR Apache-2.0",
+      "official": "https://playground.daijro.dev/anicraft/",
+      "officialBy": "daijro",
+      "notes": [
+        "Early alpha. Runs in the browser through daijro's playground, built from the project's latest code."
+      ],
+      "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host.",
+      "latest": null,
+      "versions": []
     },
     {
       "slug": "solidcraft",
@@ -1229,9 +1300,9 @@
       "group": "Parametric CAD",
       "license": "Apache-2.0",
       "notes": [
+        "vcad is now a Mac app, and its author shut down the web editor at vcad.io on 2026-11-10. These copies are built from the code since then, with the editor switched back on.",
         "Sign-in, cloud sync and AI features are not set up in this hosted copy. The app runs on its own."
       ],
-      "official": "https://vcad.io/",
       "trackPath": "packages/app"
     },
     {
@@ -1325,6 +1396,33 @@
       ],
       "official": "https://app.hew3d.com/",
       "featured": 5
+    },
+    {
+      "slug": "sawhorse",
+      "name": "Sawhorse",
+      "category": "creative",
+      "type": "3D",
+      "clones": [
+        "sketchup"
+      ],
+      "description": "A push/pull 3D modeler for woodworkers and makers that works out a cut list and lays parts out on sheets and boards as you draw.",
+      "by": {
+        "name": "sawhorse3d",
+        "url": "https://github.com/sawhorse3d",
+        "logo": "https://github.com/sawhorse3d.png?size=64"
+      },
+      "source": "https://github.com/sawhorse3d/sawhorse",
+      "group": "SketchUp",
+      "license": "MIT OR Apache-2.0",
+      "official": "https://sawhorse3d.com/app/",
+      "notes": [
+        "Alpha: expect rough edges.",
+        "Opens SketchUp .skp files but doesn't save them.",
+        "Also available as a desktop app."
+      ],
+      "noMirror": "The project's releases carry only desktop installers, so there is no browser build of older versions to copy.",
+      "latest": null,
+      "versions": []
     },
     {
       "slug": "honeydew",
@@ -1430,26 +1528,25 @@
       "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
     },
     {
-      "slug": "mailcraft",
+      "slug": "ucslabs-mailcraft",
       "name": "MailCraft",
       "category": "office",
       "type": "Email",
       "clones": [
         "outlook"
       ],
-      "description": "A classic-Outlook-style mail, calendar, contacts and tasks app in Rust, with a ribbon, reading pane and rules.",
+      "description": "Open-source mail, calendar, contacts and tasks in Rust, laid out like Outlook.",
       "by": {
-        "name": "MonkeySaint",
-        "url": "https://github.com/MonkeySaint",
-        "logo": "https://github.com/MonkeySaint.png?size=64"
+        "name": "UCS Labs",
+        "url": "https://github.com/UCSLabs",
+        "logo": "https://github.com/UCSLabs.png?size=64"
       },
-      "source": "https://github.com/MonkeySaint/mailcraft",
+      "source": "https://github.com/UCSLabs/mailcraft",
       "group": "Outlook",
       "license": "MIT OR Apache-2.0",
-      "official": "https://playground.daijro.dev/mailcraft/",
-      "officialBy": "daijro",
       "notes": [
-        "Early preview. Other projects are also called MailCraft; this is MonkeySaint's."
+        "Public beta. Other projects are also called MailCraft; this is UCS Labs'.",
+        "IMAP accounts need the desktop app."
       ],
       "latest": null,
       "versions": []
@@ -1481,30 +1578,31 @@
       "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
     },
     {
-      "slug": "materialcraft",
-      "name": "MaterialCraft",
+      "slug": "clothcraft",
+      "name": "ClothCraft",
       "category": "creative",
-      "type": "Materials",
+      "type": "Garment design",
       "clones": [
-        "substance-designer"
+        "marvelous-designer"
       ],
-      "description": "A procedural material editor in the style of Substance Designer, with node graphs, generators, filters and 2D and 3D previews.",
+      "description": "A garment editor and cloth simulation prototype in Rust: draw patterns, sew them and drape them on a mannequin.",
       "by": {
-        "name": "PiJellyPin",
-        "url": "https://github.com/PiJellyPin",
-        "logo": "https://github.com/PiJellyPin.png?size=64"
+        "name": "erythrofr",
+        "url": "https://github.com/erythrofr",
+        "logo": "https://github.com/erythrofr.png?size=64"
       },
-      "source": "https://github.com/PiJellyPin/MaterialCraft",
-      "group": "Substance Designer",
-      "license": "MIT OR Apache-2.0",
-      "official": "https://playground.daijro.dev/materialcraft/",
+      "source": "https://github.com/erythrofr/ClothCraft",
+      "group": "Marvelous Designer",
+      "license": "MIT",
+      "official": "https://playground.daijro.dev/clothcraft/",
       "officialBy": "daijro",
       "notes": [
-        "Early preview. Runs in the browser through daijro's playground, built from the project's latest code."
+        "Research prototype: expect unfinished tools. Runs in the browser through daijro's playground.",
+        "Development has moved to github.com/NicTanghe/ClothCraft; the playground builds the earlier repository."
       ],
+      "noMirror": "The project publishes no releases. daijro's playground compiles a browser build with its own patches, so there are no older web versions to host.",
       "latest": null,
-      "versions": [],
-      "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
+      "versions": []
     },
     {
       "slug": "suhina",
@@ -1531,31 +1629,6 @@
       "latest": null,
       "versions": [],
       "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
-    },
-    {
-      "slug": "selfpaint",
-      "name": "SelfPaint",
-      "category": "creative",
-      "type": "Image editing",
-      "clones": [
-        "ms-paint"
-      ],
-      "description": "A Windows 11 Paint-style drawing app in Rust, with a ribbon, shapes, fill and undo.",
-      "by": {
-        "name": "selfbin",
-        "url": "https://github.com/selfbin",
-        "logo": "https://github.com/selfbin.png?size=64"
-      },
-      "source": "https://github.com/selfbin/selfpaint",
-      "group": "Paint",
-      "license": "MIT",
-      "official": "https://playground.daijro.dev/selfpaint/",
-      "officialBy": "daijro",
-      "notes": [
-        "Early preview, not meant for real work yet."
-      ],
-      "latest": null,
-      "versions": []
     },
     {
       "slug": "lightcraft-classic",
@@ -1603,7 +1676,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/modelcraft",
       "versionUrl": "https://getcadcraft.com/use/modelcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "modelcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1630,7 +1703,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/partcraft",
       "versionUrl": "https://getcadcraft.com/use/partcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "partcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1657,11 +1730,36 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/bimcraft",
       "versionUrl": "https://getcadcraft.com/use/bimcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "bimcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
       ]
+    },
+    {
+      "slug": "lapin",
+      "name": "Lapin",
+      "category": "engineering",
+      "type": "BIM",
+      "clones": [
+        "revit"
+      ],
+      "description": "BIM authoring for architects and engineers, built on the IFC format.",
+      "by": {
+        "name": "Ciuntuc BIM Studio",
+        "url": "https://github.com/Ciuntuc-BIM-Studio",
+        "logo": "https://github.com/Ciuntuc-BIM-Studio.png?size=64"
+      },
+      "source": "https://github.com/Ciuntuc-BIM-Studio/lapin",
+      "group": "Autodesk Revit",
+      "license": "MIT",
+      "official": "https://lapin.ciuntucbimstudio.ro/web/",
+      "notes": [
+        "Also available as desktop apps for Windows, macOS and Linux."
+      ],
+      "noMirror": "The project's releases carry only desktop downloads, so there is no browser build of older versions to copy.",
+      "latest": null,
+      "versions": []
     },
     {
       "slug": "getcadcraft-cadcraft",
@@ -1684,7 +1782,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/cadcraft",
       "versionUrl": "https://getcadcraft.com/use/cadcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "cadcraft-v",
       "notes": [
         "Not the same project as ArtCraft's CADCraft. This one is part of CadCraft Studio."
@@ -1711,7 +1809,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/civilcraft",
       "versionUrl": "https://getcadcraft.com/use/civilcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "civilcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1738,7 +1836,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/detailcraft",
       "versionUrl": "https://getcadcraft.com/use/detailcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "detailcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1765,7 +1863,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/markupcraft",
       "versionUrl": "https://getcadcraft.com/use/markupcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "markupcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1793,7 +1891,7 @@
       "license": "Apache-2.0",
       "official": "https://getcadcraft.com/use/takeoffcraft",
       "versionUrl": "https://getcadcraft.com/use/takeoffcraft/{v}",
-      "noMirror": "getcadcraft.com keeps every version of this app online, so we link to those instead of keeping copies.",
+      "noMirror": "getcadcraft.com hosts the versions of this app, so we link to those instead of keeping copies.",
       "tagPrefix": "takeoffcraft-v",
       "notes": [
         "Part of CadCraft Studio. Opens straight in the browser."
@@ -1820,6 +1918,57 @@
       "notes": [
         "Nothing to install and no account. A desktop app for Linux, macOS and Windows is also available."
       ],
+      "latest": null,
+      "versions": []
+    },
+    {
+      "slug": "layerling",
+      "name": "layerling",
+      "category": "engineering",
+      "type": "CAD",
+      "clones": [
+        "tinkercad"
+      ],
+      "description": "Easy 3D CAD for 3D printing in your browser: drop a shape, cut a hole, round an edge and export.",
+      "by": {
+        "name": "henmedia",
+        "url": "https://github.com/henmedia",
+        "logo": "https://github.com/henmedia.png?size=64"
+      },
+      "source": "https://github.com/henmedia/layerling",
+      "group": "Tinkercad",
+      "license": "AGPL-3.0-only",
+      "official": "https://layerling.com/",
+      "notes": [
+        "Nothing to sign up for; your designs stay in your browser by default."
+      ],
+      "noMirror": "Its browser builds only work from the root of a web address, not from a subfolder like the ones our copies sit in, so we don't host older versions.",
+      "latest": null,
+      "versions": []
+    },
+    {
+      "slug": "sketchforge",
+      "name": "SketchForge",
+      "category": "engineering",
+      "type": "CAD",
+      "clones": [
+        "tinkercad"
+      ],
+      "description": "Local-first 3D design editor in your browser: build shapes, cut holes, group parts, and import or export STL, OBJ and STEP.",
+      "by": {
+        "name": "Formsmith",
+        "url": "https://github.com/Formsmith746",
+        "logo": "https://github.com/Formsmith746.png?size=64"
+      },
+      "source": "https://github.com/Formsmith746/SketchForge-3D",
+      "group": "Tinkercad",
+      "license": "AGPL-3.0-only",
+      "official": "https://sketchforge3d.com/home",
+      "notes": [
+        "No login; projects are kept in your browser.",
+        "Also available to run with Docker or as a Windows app."
+      ],
+      "noMirror": "The project's releases carry only a Windows installer, so there is no browser build of older versions to copy.",
       "latest": null,
       "versions": []
     },
@@ -1932,15 +2081,15 @@
       ],
       "description": "A clean-room vector editor in pure Rust for illustration, page layout and print, with pages and layers, node editing, live effects, PDF/X export and .cdr file support.",
       "by": {
-        "name": "igtoth",
-        "url": "https://github.com/igtoth",
-        "logo": "https://github.com/igtoth.png?size=64"
+        "name": "TraceDraw",
+        "url": "https://github.com/tracedraw",
+        "logo": "https://github.com/tracedraw.png?size=64"
       },
-      "source": "https://github.com/igtoth/tracedraw",
+      "source": "https://github.com/tracedraw/tracedraw",
       "latest": null,
       "group": "CorelDRAW",
       "license": "MIT OR Apache-2.0",
-      "official": "https://igtoth.github.io/tracedraw/",
+      "official": "https://tracedraw.github.io/tracedraw/",
       "notes": [
         "Alpha: expect bugs.",
         "Also available as a desktop app for Windows, macOS and Linux."
@@ -2067,32 +2216,6 @@
       "notes": [
         "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
         "Also available as desktop apps."
-      ],
-      "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
-    },
-    {
-      "slug": "procraft",
-      "name": "ProCraft",
-      "category": "creative",
-      "type": "Digital painting",
-      "clones": [
-        "procreate"
-      ],
-      "description": "A clean-room raster painting studio in pure Rust, with layers, pressure-sensitive brushes, masks, selections, text and animation.",
-      "by": {
-        "name": "surfrpt1",
-        "url": "https://github.com/surfrpt1",
-        "logo": "https://github.com/surfrpt1.png?size=64"
-      },
-      "source": "https://github.com/surfrpt1/procraft",
-      "latest": null,
-      "group": "Procreate",
-      "license": "MIT",
-      "official": "https://playground.daijro.dev/procraft/",
-      "officialBy": "daijro",
-      "notes": [
-        "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
-        "Also available for Windows, Android and iOS."
       ],
       "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
     },

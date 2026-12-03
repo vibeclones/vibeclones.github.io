@@ -226,6 +226,8 @@ const BRAND = [
   ['fireworks', '#c98f0a'], // the gold of the Fireworks "Fw" icon
   ['procreate', '#e8456b'], ['matlab', '#e16919'], ['pluraleyes', '#2f6fdb'], ['guitar pro', '#f4511e'],
   ['dj.studio', '#8f5cf5'], ['google earth', '#1a73e8'], ['davinci resolve', '#d9453d'],
+  ['tinkercad', '#0367b6'],  // the blue of Tinkercad's tiled icon
+  ['marvelous designer', '#e86a18'], // the orange of Marvelous Designer's icon
   ['paint', '#3ab6e5'], // last: "Substance Painter" also contains "paint" and matches its own entry first
 ];
 // Groups with no known brand color get a stable one derived from their name.
@@ -250,17 +252,14 @@ const PUBCOLOR = [
   [/^CadCraft$/i, '#6e95ff'],        // CadCraft's icon blue
   [/^Graphite$/i, '#2180ce'],        // Graphite's logo blue
   [/^AlienTechSoftware$/i, '#5fd6ea'], // the cyan of its avatar
-  [/^MonkeySaint$/i, '#69d597'],     // the green of its avatar
   [/^Aalzard$/i, '#f72522'],         // the red of its avatar
-  [/^selfbin$/i, '#7a35c9'],         // the purple of its avatar, lightened a little
   [/^AlphaNeon$/i, '#b597f3'],       // the lavender of its avatar
   [/^eolix$/i, '#06cefb'],           // the cyan of its avatar
   [/^daijro$/i, '#374a5a'],          // the slate of its avatar
   [/^suhina-daw$/i, '#e8b73a'],      // the gold of its avatar, deepened a little
   [/^emmertex$/i, '#4fd13c'],        // the green of its avatar
-  [/^PiJellyPin$/i, '#7b4c7b'],      // the plum of its avatar
   [/^danemadsen$/i, '#ffcc00'],      // the yellow of Nerthus's icon (its avatar has no usable color)
-  [/^igtoth$/i, '#5ac8fd'],           // the sky blue of TraceDraw's icon (its avatar has no usable color)
+  [/^TraceDraw$/i, '#5ac8fd'],        // the sky blue of its avatar's icon
   [/^Fábox$/i, '#e8452c'],  // the red-orange of Picasso Suite's accent (its avatar is greyscale)
   [/^FedyaLight$/i, '#7c6cf7'],  // the violet of Align's accent (its avatar is a photo)
   [/^mateusrdp$/i, '#3f9d65'],  // the green of OxiGuitar's accent (its avatar is a photo)
@@ -273,12 +272,17 @@ const PUBCOLOR = [
   [/^NibrasAz7$/i, '#1394b0'],  // the teal ring of its avatar
   [/^GeekCast Radio Network$/i, '#f08a1c'],  // the orange of its GCRN badge
   [/^soulspin$/i, '#5cd8c4'],  // the teal of its avatar
-  [/^surfrpt1$/i, '#8ce0cf'],  // the pale teal of its avatar
   [/^therichronicles$/i, '#d42020'],  // the red of its apple avatar
   [/^limpy183-dev$/i, '#d393e5'],  // the lavender of its avatar
   [/^photolisa$/i, '#5cebcb'],  // the mint of its avatar
   [/^Dolytro$/i, '#047ff9'],  // the blue of its avatar's D
   [/^iltempe$/i, '#9b6bff'],  // the violet accent of OpenBand's interface (its avatar is a multicolor illustration)
+  [/^UCS Labs$/i, '#0935fd'],  // the blue of its avatar
+  [/^henmedia$/i, '#ff5946'],  // the coral of its avatar
+  [/^sawhorse3d$/i, '#d8d575'],  // the pale yellow of its avatar
+  [/^Ciuntuc BIM Studio$/i, '#dd798b'],  // the rose of its avatar
+  [/^Formsmith$/i, '#0e69f1'],  // the blue of SketchForge's interface (its avatar is dark)
+  [/^erythrofr$/i, '#039299'],  // the teal of ClothCraft's accent in daijro's playground (its avatar is mostly gray)
 ];
 const pubColorOf = name => (PUBCOLOR.find(([re]) => re.test(name)) || [])[1];
 
@@ -333,6 +337,7 @@ function ageStyle(d) {
 let history = {};
 const mb = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
 const sizeOf = (slug, v) => ((history[slug] || {})[v] || {}).bytes || 0;
+const goneOf = (slug, v) => !!((history[slug] || {})[v] || {}).gone; // the author has taken this version's page down
 // A snapshot's version is its short commit hash (its date is shown beside it); a real release keeps its number.
 const verLabel = v => { const m = SNAP.exec(v); return m ? m[4] : v; };
 
@@ -451,25 +456,29 @@ function openDetails(slug) {
     ? [...extra.filter(isNewer), ...ups.map(r => r.v), ...extra.filter(v => !isNewer(v))]
     : app.versions;
   const hostedSet = new Set(app.trackedOnly ? [] : app.versions);
+  // Versions the author has taken down (history.json says so) stay in the list, since they were released, but can't be opened.
+  const goneSet = new Set(app.versionUrl ? entries.filter(v => goneOf(app.slug, v)) : []);
   const row1 = (v, i) => {
     const d = dateOf(app.slug, v) || (ups.find(r => r.v === v) || {}).date || '', b = sizeOf(app.slug, v);
     const hosted = hostedSet.has(v);
     const upHref = tagOf.has(v) ? `${app.source}/releases/tag/${encodeURIComponent(tagOf.get(v))}` : '';
     // With an official hosted app, the newest version opens the author's site; older ones are hosted here.
     // An author who keeps every version online (versionUrl) is linked for all of them.
+    const gone = goneSet.has(v);
     const authorHref = app.versionUrl ? app.versionUrl.replace('{v}', encodeURIComponent(v)) : '';
-    const href = authorHref || (i === 0 && app.official ? app.official : (hosted ? `${base}v${encodeURIComponent(v)}/` : upHref));
-    const meta2 = authorHref ? `at ${hostOf(authorHref)}` : i === 0 && app.official ? `at ${hostOf(app.official)}` : (hosted ? (b ? mb(b) : '') : 'not hosted here');
+    const href = gone ? '' : authorHref || (i === 0 && app.official ? app.official : (hosted ? `${base}v${encodeURIComponent(v)}/` : upHref));
+    const meta2 = gone ? 'offline' : authorHref ? `at ${hostOf(authorHref)}` : i === 0 && app.official ? `at ${hostOf(app.official)}` : (hosted ? (b ? mb(b) : '') : 'not hosted here');
     // Say why a version isn't kept here.
     const rel = ups.find(r => r.v === v);
     const zipBased = ups.some(r => r.web);
-    const why = hosted || i === 0 || authorHref ? ''
+    const why = gone ? `${hostOf(app.versionUrl)} no longer has this version online.`
+      : hosted || i === 0 || authorHref ? ''
       : app.trackedOnly ? (app.noMirror || `${siteOf(app).replace(/^the/, 'The')} serves only the newest version, and we don't keep copies of this app.`)
       : (app.skipped || {})[v] ? app.skipped[v]
       : (zipBased && rel && rel.web === false) ? 'The author published no browser build for this release, so there is nothing to host.'
       : 'Left out to stay within our storage limit; we keep a spread of versions rather than all of them.';
     const label = href && (hosted || i === 0 || upHref || authorHref) ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(verLabel(v))}</a>` : `<span>${esc(verLabel(v))}</span>`;
-    return `<li${hosted || i === 0 || authorHref ? '' : ' class="off"'}><span>${label}${i === 0 ? '<span class="tagl">latest</span>' : ''}</span><span class="meta">${esc(d ? showDate(d) : '')}</span><span class="meta">${esc(meta2)}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</li>`;
+    return `<li${!gone && (hosted || i === 0 || authorHref) ? '' : ' class="off"'}><span>${label}${i === 0 ? '<span class="tagl">latest</span>' : ''}</span><span class="meta">${esc(d ? showDate(d) : '')}</span><span class="meta">${esc(meta2)}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</li>`;
   };
   const SHOW = 20;
   const lis = entries.map(row1);
@@ -477,6 +486,7 @@ function openDetails(slug) {
   const hostedCount = app.trackedOnly ? 0 : app.versions.length;
   const vhead = ups.length > hostedCount && hostedCount
     ? `Versions (${hostedCount} hosted here, ${ups.length} released)`
+    : goneSet.size ? `Versions to try (${entries.length - goneSet.size} of ${entries.length})`
     : `Versions to try (${entries.length})`;
   const notes = (app.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
   dlg.style.setProperty('--c', color);
@@ -485,7 +495,7 @@ function openDetails(slug) {
       ${has || app.official ? `<p><a class="btn go" href="${esc(openHref(app))}" target="_blank" rel="noopener">Open ${esc(app.name)} ↗</a></p>` : ''}
       <dl class="facts">${facts}</dl>
       ${notes ? `<h3>Good to know</h3><ul class="notes">${notes}</ul>` : ''}
-      ${has ? `<h3>${esc(vhead)}</h3>${(app.official ? `<p class="meta" style="color:var(--muted);font-size:13px;margin:0 0 6px">The latest version opens ${hostedAppOf(app)}, so it is always current. ${app.versionUrl ? `Older versions open at ${esc(hostOf(app.versionUrl))} too.` : app.trackedOnly ? "Older versions are listed for reference only; we don't host them." : 'Older versions are hosted here.'}</p>` : '')}${snap ? '<p class="meta" style="color:var(--muted);font-size:13px;margin:0 0 6px">The project has no numbered releases here, so each version is a dated snapshot of its latest code.</p>' : ''}<ul class="vlist">${list}</ul>` : ''}
+      ${has ? `<h3>${esc(vhead)}</h3>${(app.official ? `<p class="meta" style="color:var(--muted);font-size:13px;margin:0 0 6px">The latest version opens ${hostedAppOf(app)}, so it is always current. ${app.versionUrl ? `Older versions open at ${esc(hostOf(app.versionUrl))} too${goneSet.size ? `, except the ${goneSet.size === 1 ? 'one' : goneSet.size} its author has taken down` : ''}.` : app.trackedOnly ? "Older versions are listed for reference only; we don't host them." : 'Older versions are hosted here.'}</p>` : '')}${snap ? '<p class="meta" style="color:var(--muted);font-size:13px;margin:0 0 6px">The project has no numbered releases here, so each version is a dated snapshot of its latest code.</p>' : ''}<ul class="vlist">${list}</ul>` : ''}
     </div>`;
   if (typeof dlg.showModal === 'function') dlg.showModal();
 }

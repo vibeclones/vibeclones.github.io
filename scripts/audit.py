@@ -6,14 +6,16 @@ Prints one line per problem and exits 1 if there are any. Checks:
             categories exist, `featured` ranks unique, official/source are URLs, logos exist
   hosted    every version listed by a mirror's versions.json opens (HTTP 200), has a recorded size and date
             in history.json, and the mirror's `latest` is its first version
-            (apps with `noMirror` are skipped; with `versionUrl`, each version's page on the author's site must open)
+            (apps with `noMirror` are skipped; with `versionUrl`, each version's page on the author's site must open,
+            unless history.json says the author has taken that version down)
   tracked   apps we don't host have versions noted from upstream (so the dialog isn't empty)
   coverage  history.json has no versions that no longer exist anywhere (stale entries are only noted)
   colors    every publisher (`by.name`) has a PUBCOLOR entry in index.html
 
 Two kinds of finding are printed apart from the problems, under "Not counted as problems", and never fail the run:
-  couldn't check   a request that gets no answer (or a 429/5xx) is retried for up to ~45 s (GitHub Pages can answer 503
-                   that long before the 404 for a missing file), then reported as unchecked instead of as a broken page.
+  couldn't check   a request that gets no answer (or a 429/5xx) is retried for up to ~60 s (GitHub Pages can answer 503
+                   for nearly a minute before the 404 for a missing file), then reported as unchecked instead of as a
+                   broken page.
                    (If vibeclones.github.io itself answers nothing, that is a problem: nothing was checked.)
   pending          the mirrors look at upstream on a schedule, so a release or snapshot younger than GRACE_H hasn't had
                    its turn yet, and a version hosted since the history job last ran isn't in history.json yet.
@@ -29,11 +31,11 @@ SITE_HOST = urllib.parse.urlsplit(SITE).netloc
 # the Puter apps' nightly build once a day (some hours late), and the history job every 4-13 hours.
 GRACE_H = 36   # how long a new release or snapshot may stay unhosted before it counts as missing
 RECORD_H = 12  # on top of that, how long a hosted version may stay out of history.json
-# GitHub Pages has been seen answering 503 for up to ~45 s before it admits that a file doesn't exist (a mirror with no
-# skipped.json), so a request that gets no usable answer is tried up to TRIES times, PAUSE_S seconds apart, unless it has
-# already been at it for GIVE_UP_S (a host that hangs for the whole 25 s of each try would otherwise keep us waiting for
-# minutes).
-TRIES, PAUSE_S, GIVE_UP_S = 4, 15, 40
+# GitHub Pages has been seen answering 503 for up to ~51 s before it admits that a file doesn't exist (a mirror with no
+# skipped.json), so a request that gets no usable answer is tried up to TRIES times, PAUSE_S seconds apart (the last try
+# is about a minute in), unless it has already been at it for GIVE_UP_S (a host that hangs for the whole 25 s of each try
+# would otherwise keep us waiting for minutes).
+TRIES, PAUSE_S, GIVE_UP_S = 5, 15, 55
 NOW = datetime.now(timezone.utc)
 problems, notes = [], []
 def bad(slug, msg): problems.append(f"{slug}: {msg}")
@@ -130,15 +132,19 @@ for a in apps:
 def check_mirror(a):
     out, nts, s = [], [], a["slug"]  # problems, and things we couldn't check or that are still pending
     if OFFLINE: return out, nts
-    if a.get("noMirror"):  # the site ignores any mirror of ours; if the author keeps every version online, check those links
+    if a.get("noMirror"):  # the site ignores any mirror of ours; if the author keeps its versions online, check those links
         if a.get("versionUrl"):
-            for ver in history.get(s, {}):
+            for ver, rec in history.get(s, {}).items():
                 url = a["versionUrl"].replace("{v}", ver)
                 c, _ = get(url, "HEAD")
                 if unanswered(c):  # the author's site is down or slow; the rest of its pages would only time out too
                     nts.append(f"{s}: couldn't check the author's pages from {ver} on ({answer(c)} from {urllib.parse.urlsplit(url).netloc})")
                     break
-                if c != 200: out.append(f"{s}: the author's page for {ver} does not open (HTTP {c})")
+                taken_down = bool(rec.get("gone"))  # the history job saw the author take this version down (404 or 410)
+                if c == 200 and taken_down:
+                    nts.append(f"{s}: the author's page for {ver} is marked as taken down but opens again; the next history run clears the mark")
+                elif c != 200 and not (taken_down and c in (404, 410)):
+                    out.append(f"{s}: the author's page for {ver} does not open (HTTP {c})")
         return out, nts
     code, body = get(f"{SITE}/{s}/versions.json")
     if unanswered(code):
@@ -196,6 +202,8 @@ for a in apps:
 # Every version the author has published must be hosted here, or have a recorded reason it isn't:
 #   - the mirror's skipped.json names it (build failed, dropped for space, ...), or
 #   - the author published no browser build for it (checked against the release's assets), or
+#   - it is a Puter commit that a newer hosted snapshot supersedes (the mirror builds the newest commit each night, and a
+#     snapshot is the whole app as of its commit), or
 #   - the app has no mirror at all and the catalog says why (`noMirror`).
 # Anything else is "unaccounted for", which is the thing to fix.
 import subprocess
@@ -232,10 +240,17 @@ if not OFFLINE:
                 if commits is None:
                     note(s, "couldn't list the upstream commits (gh api failed), so its snapshots weren't counted")
                     continue
-                unaccounted = [date for tag, date in commits if tag not in vs and tag not in skipped]
+                # The mirror builds the newest commit each night, and a snapshot is the whole app as of its commit, so a
+                # commit that a newer hosted snapshot already contains was superseded, not lost. What counts as missing
+                # is a commit newer than the newest hosted snapshot (the nightly build has stalled) with no recorded reason.
+                newest = next((i for i, (tag, _) in enumerate(commits) if tag in vs), None)  # commits are newest first
+                waiting = commits if newest is None else commits[:newest]
+                unaccounted = [date for tag, date in waiting if tag not in skipped]
                 gap = sum(1 for date in unaccounted if not younger(date, GRACE_H))
                 if gap:
-                    bad(s, f"upstream has {len(commits)} snapshots: {len(vs)} hosted, {len(skipped)} with a recorded reason, {gap} unaccounted for")
+                    where = ("not hosted (none of its snapshots matches an upstream commit)" if newest is None
+                             else f"newer than the newest hosted snapshot ({commits[newest][0]})")
+                    bad(s, f"{gap} of {len(commits)} upstream commits are {where} and have no recorded reason")
                 if len(unaccounted) > gap:
                     note(s, f"{len(unaccounted) - gap} upstream snapshot(s) came out less than {GRACE_H} hours ago; the nightly build hasn't had its turn yet")
         elif a.get("official") and not a.get("noMirror"):
