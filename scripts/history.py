@@ -246,6 +246,14 @@ with open("releases.json", "w", encoding="utf-8") as f:
     json.dump(releases, f, indent=1, sort_keys=True)
     f.write("\n")
 
+# A hosted version can be recorded before its date can be found (a mirror that moved to the author's new repo before the
+# catalog did), and once its size is known it isn't looked at again above: fill the date in from the release list.
+for slug, rels in releases.items():
+    for r in rels:
+        entry = history.get(slug, {}).get(r["v"])
+        if entry is not None and not entry.get("date") and r["date"]:
+            entry["date"] = r["date"]
+
 with open("history.json", "w", encoding="utf-8") as f:
     json.dump(history, f, indent=1, sort_keys=True)
     f.write("\n")
