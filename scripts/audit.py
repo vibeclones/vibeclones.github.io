@@ -113,13 +113,18 @@ for p in programs:
     if p not in used: bad("programs", f"{p!r} is not used by any app")
 
 # Two programs that differ only by a vendor prefix ("Adobe Audition" / "Audition") are one program entered twice.
-core = lambda n: re.sub(r"^(adobe|microsoft|google|autodesk|apple)\s+", "", n.lower())
+# The same plain name from two vendors ("Apple Calendar" / "Google Calendar") is two programs.
+VENDOR = r"^(adobe|microsoft|google|autodesk|apple)\s+"
+core = lambda n: re.sub(VENDOR, "", n.lower())
 byname = {}
 for pid, p in programs.items():
     for n in {p["name"], p.get("full", p["name"])}:
-        byname.setdefault(core(n), set()).add(pid)
-for k, ids in byname.items():
-    if len(ids) > 1: bad("programs", f"{sorted(ids)} look like the same program ({k!r})")
+        m = re.match(VENDOR, n.lower())
+        byname.setdefault(core(n), {}).setdefault(m.group(1) if m else "", set()).add(pid)
+for k, vendors in byname.items():
+    ids = set().union(*vendors.values())
+    if len(ids) > 1 and ("" in vendors or any(len(v) > 1 for v in vendors.values())):
+        bad("programs", f"{sorted(ids)} look like the same program ({k!r})")
 # The description should name what the app replaces (it was once "alternative to Maya, SketchUp" for a Blender clone).
 for a in apps:
     m = re.search(r"alternative to ([^.]+)\.", a.get("description", ""))
