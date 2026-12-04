@@ -486,7 +486,9 @@ function openDetails(slug) {
       : (zipBased && rel && rel.web === false) ? 'The author published no browser build for this release, so there is nothing to host.'
       : 'Left out to stay within our storage limit; we keep a spread of versions rather than all of them.';
     const label = href && (hosted || i === 0 || upHref || authorHref) ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(verLabel(v))}</a>` : `<span>${esc(verLabel(v))}</span>`;
-    return `<li${!gone && (hosted || i === 0 || authorHref) ? '' : ' class="off"'}><span>${label}${i === 0 ? '<span class="tagl">latest</span>' : ''}</span><span class="meta">${esc(d ? showDate(d) : '')}</span><span class="meta">${esc(meta2)}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</li>`;
+    // A warning about this one version (catalog.json's versionNotes), such as a release that doesn't start.
+    const warn = (app.versionNotes || {})[v];
+    return `<li${!gone && (hosted || i === 0 || authorHref) ? '' : ' class="off"'}><span>${label}${i === 0 ? '<span class="tagl">latest</span>' : ''}</span><span class="meta">${esc(d ? showDate(d) : '')}</span><span class="meta">${esc(meta2)}</span>${[warn, why].filter(Boolean).map(t => `<span class="why">${esc(t)}</span>`).join('')}</li>`;
   };
   const SHOW = 20;
   const lis = entries.map(row1);

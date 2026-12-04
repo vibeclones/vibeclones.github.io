@@ -16,6 +16,7 @@ The apps belong to their authors. This site lists them, groups the ones that rep
 - `index.html` is the whole front end: it reads `catalog.json` and `history.json`, and for each app we host a copy of, `/<slug>/versions.json` from that app's own Pages site.
 - `catalog.json` is the list of apps. Fields:
   - `slug`, `name`, `category`, `type`, `description`, `source` (the author's repo), `license`, `notes` (short list of things to know)
+  - `versionNotes`: a short warning shown under one version in the app's version list, keyed by version number (for example a release that doesn't start)
   - `by`: the publisher, as `{ name, url, logo? , logoWide? }`
   - `clones`: the programs it replaces, as ids into the top-level `programs` table (may be empty; each program is defined once there, with a short `name` and an optional `full` name such as "Adobe Photoshop", so it can't be listed under two names); `group`: the label used to put apps that replace the same program side by side
   - `featured`: a number; featured groups come first, in order

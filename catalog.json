@@ -2428,6 +2428,9 @@
       "notes": [
         "A fork of ArtCraft's LightCraft aimed at Lightroom Classic workflows."
       ],
+      "versionNotes": {
+        "26.48.0": "Doesn't start: a bug in this release, fixed in 26.48.1."
+      },
       "latest": null,
       "versions": []
     },
