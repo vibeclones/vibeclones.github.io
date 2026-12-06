@@ -547,8 +547,10 @@
       "license": "MIT OR Apache-2.0",
       "official": "https://playground.daijro.dev/photocraft/",
       "officialBy": "daijro",
+      "broken": "daijro's browser build (0.24.1) crashes while loading, and our copies of 0.17.0 and newer don't start either. Version 0.16.0 still starts (checked December 6, 2026).",
       "versionNotes": {
-        "0.23.1": "The copy kept here doesn't start: a packaging bug in the release.",
+        "0.24.1": "The copy kept here doesn't start: a packaging bug in the release.",
+        "0.23.1": "Doesn't start: a packaging bug in this release.",
         "0.23.0": "Doesn't start: a packaging bug in this release.",
         "0.22.0": "Doesn't start: a packaging bug in this release.",
         "0.21.0": "Doesn't start: a packaging bug in this release.",
@@ -2412,7 +2414,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/suhina/",
       "officialBy": "daijro",
-      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
+      "broken": "daijro's browser build crashes while loading (checked December 6, 2026).",
       "notes": [
         "Early preview. Runs in the browser through daijro's playground, built from the project's latest code."
       ],
@@ -2858,7 +2860,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/pro-wave/",
       "officialBy": "daijro",
-      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
+      "broken": "daijro's browser build crashes while loading (checked December 6, 2026).",
       "notes": [
         "Early development. Runs in the browser through daijro's playground, built from the project's latest code.",
         "Also available as a desktop app."
@@ -3057,7 +3059,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/picasso-suite/",
       "officialBy": "daijro",
-      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
+      "broken": "daijro's browser build crashes while loading (checked December 6, 2026).",
       "notes": [
         "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
         "Also available as a desktop app for Windows, macOS and Linux."
