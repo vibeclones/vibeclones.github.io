@@ -17,6 +17,7 @@ The apps belong to their authors. This site lists them, groups the ones that rep
 - `catalog.json` is the list of apps. Fields:
   - `slug`, `name`, `category`, `type`, `description`, `source` (the author's repo), `license`, `notes` (short list of things to know)
   - `versionNotes`: a short warning shown under one version in the app's version list, keyed by version number (for example a release that doesn't start)
+  - `broken`: set while an app's main link doesn't start, to a short note of what happens and when it was checked. The app's row then says "Doesn't start right now" and its details show the note. Remove it once the app starts again
   - `by`: the publisher, as `{ name, url, logo? , logoWide? }`
   - `clones`: the programs it replaces, as ids into the top-level `programs` table (may be empty; each program is defined once there, with a short `name` and an optional `full` name such as "Adobe Photoshop", so it can't be listed under two names); `group`: the label used to put apps that replace the same program side by side
   - `featured`: a number; featured groups come first, in order

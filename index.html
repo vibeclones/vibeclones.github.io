@@ -8,12 +8,12 @@
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --bg:#fff; --fg:#1b1f24; --muted:#656d76; --line:#d8dee4; --accent:#0969da; --chip:#eef2f6; --panel:#f1f2f3;
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#656d76; --line:#d8dee4; --accent:#0969da; --chip:#eef2f6; --panel:#f1f2f3; --warn:#a4470a;
     --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M-12 4.5Q-6 0 0 4.5Q6 9 12 4.5Q18 0 24 4.5Q30 9 36 4.5L36 -1L-12 -1Z' fill='%23f1f2f3'/%3E%3Cpath d='M-12 4.5Q-6 0 0 4.5Q6 9 12 4.5Q18 0 24 4.5Q30 9 36 4.5' fill='none' stroke='%23d8dee4' stroke-width='1.2'/%3E%3C/svg%3E");
     /* Column widths of the grouped table, in rem so the small heading row and the normal rows share the same numbers. */
     --pubw: 10.5rem; --actw: 6.5rem; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#121212; --fg:#ececec; --muted:#9a9a9a; --line:#353535; --accent:#4493f8; --chip:#262626; --panel:#1b1b1b;
+    :root { --bg:#121212; --fg:#ececec; --muted:#9a9a9a; --line:#353535; --accent:#4493f8; --chip:#262626; --panel:#1b1b1b; --warn:#f2a15f;
       --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cpath d='M-12 4.5Q-6 0 0 4.5Q6 9 12 4.5Q18 0 24 4.5Q30 9 36 4.5L36 -1L-12 -1Z' fill='%231b1b1b'/%3E%3Cpath d='M-12 4.5Q-6 0 0 4.5Q6 9 12 4.5Q18 0 24 4.5Q30 9 36 4.5' fill='none' stroke='%23353535' stroke-width='1.2'/%3E%3C/svg%3E"); }
   }
   * { box-sizing: border-box; }
@@ -83,6 +83,9 @@
   @media (prefers-color-scheme: dark) {
     .ver .when { --ink:255 255 255; --onink:18 18 18; }
   }
+  /* An app whose main link doesn't start at the moment (catalog.json's `broken`): a tag under its name, a line in its details. */
+  .brk { display:block; width:fit-content; margin-top:2px; padding:0 7px; border-radius:6px; font-size:11px; font-weight:600; line-height:17px; color:var(--warn); border:1px solid color-mix(in srgb, var(--warn) 55%, transparent); }
+  .dbody p.brkline { color:var(--warn); font-weight:600; }
   .vlist li.off { opacity:.65; }
   .vlist .why { grid-column: 1 / -1; color: var(--muted); font-size:12px; }
   details.more { margin-top:6px; } details.more summary { cursor:pointer; color:var(--muted); font-size:13px; padding:4px 0; }
@@ -408,7 +411,8 @@ function row(app, showTarget, pub) {
   const byLogo = logoOf(app);
   const byCell = pub ? '' : `<span class="by">${byColor || byLogo ? `<span class="pubchip"${byColor ? ` style="--p:${byColor}"` : ''}>${byLogo}${esc(byName)}</span>` : esc(byName)}</span>`;
   const canOpen = has || !!app.official;
-  const inner = `<span class="rname">${esc(app.name)}</span>${byCell}${tgt}<span class="ver">${vers}</span><span class="arrow" aria-hidden="true">${canOpen ? EXT_ICON : ''}</span>`;
+  const brk = app.broken ? '<span class="brk">Doesn\'t start right now</span>' : '';
+  const inner = `<span class="rname">${esc(app.name)}${brk}</span>${byCell}${tgt}<span class="ver">${vers}</span><span class="arrow" aria-hidden="true">${canOpen ? EXT_ICON : ''}</span>`;
   // Nearly the whole row is the link that opens the app (in a new tab, so the list keeps its place).
   const openTitle = app.official ? `Open ${app.name} at ${hostOf(app.official)}, ${siteOf(app)} (new tab)` : `Open ${app.name} in a new tab`;
   const link = canOpen
@@ -502,6 +506,7 @@ function openDetails(slug) {
   dlg.style.setProperty('--c', color);
   dlg.innerHTML = `<div class="dhead"><div><h2 id="dlg-title">${esc(app.name)}</h2><p>${esc(app.description)}</p></div><button class="btn x" type="button" data-close aria-label="Close">×</button></div>
     <div class="dbody">
+      ${app.broken ? `<p class="brkline">Doesn't start right now: ${esc(app.broken)}</p>` : ''}
       ${has || app.official ? `<p><a class="btn go" href="${esc(openHref(app))}" target="_blank" rel="noopener">Open ${esc(app.name)} ↗</a></p>` : ''}
       <dl class="facts">${facts}</dl>
       ${notes ? `<h3>Good to know</h3><ul class="notes">${notes}</ul>` : ''}

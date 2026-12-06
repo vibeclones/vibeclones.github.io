@@ -544,7 +544,20 @@
       ],
       "group": "Photoshop",
       "featured": 2,
-      "license": "MIT OR Apache-2.0"
+      "license": "MIT OR Apache-2.0",
+      "official": "https://playground.daijro.dev/photocraft/",
+      "officialBy": "daijro",
+      "versionNotes": {
+        "0.23.1": "The copy kept here doesn't start: a packaging bug in the release.",
+        "0.23.0": "Doesn't start: a packaging bug in this release.",
+        "0.22.0": "Doesn't start: a packaging bug in this release.",
+        "0.21.0": "Doesn't start: a packaging bug in this release.",
+        "0.20.2": "Doesn't start: a packaging bug in this release.",
+        "0.20.1": "Doesn't start: a packaging bug in this release.",
+        "0.19.0": "Doesn't start: a packaging bug in this release.",
+        "0.18.0": "Doesn't start: a packaging bug in this release.",
+        "0.17.0": "Doesn't start: a packaging bug in this release."
+      }
     },
     {
       "slug": "lightcraft",
@@ -2031,7 +2044,7 @@
       "versions": [],
       "group": "Simulation",
       "license": "MIT OR Apache-2.0",
-      "official": "https://tangency-labs.github.io/fieldcraft/"
+      "official": "https://tangency-labs.github.io/fieldcraft/app/"
     },
     {
       "slug": "opencadstudio",
@@ -2399,6 +2412,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/suhina/",
       "officialBy": "daijro",
+      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
       "notes": [
         "Early preview. Runs in the browser through daijro's playground, built from the project's latest code."
       ],
@@ -2844,6 +2858,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/pro-wave/",
       "officialBy": "daijro",
+      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
       "notes": [
         "Early development. Runs in the browser through daijro's playground, built from the project's latest code.",
         "Also available as a desktop app."
@@ -2990,13 +3005,12 @@
       "latest": null,
       "group": "Paint",
       "license": "MIT",
-      "official": "https://playground.daijro.dev/paintcraft/",
-      "officialBy": "daijro",
+      "official": "https://paint.replicraft.dev/",
       "notes": [
-        "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
+        "Early preview.",
         "Also available as desktop apps."
       ],
-      "noMirror": "The project publishes no browser build (only desktop downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
+      "noMirror": "The releases carry only desktop downloads, so there are no older web builds to host."
     },
     {
       "slug": "matcraft",
@@ -3043,6 +3057,7 @@
       "license": "GPL-3.0-or-later",
       "official": "https://playground.daijro.dev/picasso-suite/",
       "officialBy": "daijro",
+      "broken": "daijro's browser build crashes while loading (checked December 5, 2026).",
       "notes": [
         "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
         "Also available as a desktop app for Windows, macOS and Linux."
