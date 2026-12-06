@@ -483,8 +483,12 @@ function openDetails(slug) {
     // Say why a version isn't kept here.
     const rel = ups.find(r => r.v === v);
     const zipBased = ups.some(r => r.web);
+    // The newest version opens the author's own site when there is one, so it needs no explanation. With none, a newest
+    // release we don't host (a desktop-only release, for a mirror that builds snapshots) shows the reason recorded for it.
+    const opens = hosted || authorHref || (i === 0 && app.official);
     const why = gone ? `${hostOf(app.versionUrl)} no longer has this version online.`
-      : hosted || i === 0 || authorHref ? ''
+      : opens ? ''
+      : i === 0 ? ((app.skipped || {})[v] || '')
       : app.trackedOnly ? (app.noMirror || `${siteOf(app).replace(/^the/, 'The')} serves only the newest version, and we don't keep copies of this app.`)
       : (app.skipped || {})[v] ? app.skipped[v]
       : (zipBased && rel && rel.web === false) ? 'The author published no browser build for this release, so there is nothing to host.'
