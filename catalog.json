@@ -548,7 +548,7 @@
       "official": "https://playground.daijro.dev/photocraft/",
       "officialBy": "daijro",
       "versionNotes": {
-        "0.24.6": "Doesn't start: a packaging bug in this release.",
+        "0.24.6": "The copy kept here doesn't start: a packaging bug in the release.",
         "0.24.5": "Doesn't start: a packaging bug in this release.",
         "0.24.4": "Doesn't start: a packaging bug in this release.",
         "0.24.3": "Doesn't start: a packaging bug in this release.",
