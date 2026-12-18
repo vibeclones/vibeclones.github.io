@@ -2028,7 +2028,8 @@
       "latest": null,
       "versions": [],
       "group": "KiCad / Altium",
-      "license": "MIT OR Apache-2.0"
+      "license": "MIT OR Apache-2.0",
+      "official": "https://app.pcbcraft.io/"
     },
     {
       "slug": "fieldcraft",
