@@ -2616,7 +2616,7 @@
         "The website is in Portuguese; the app has an English interface.",
         "Also available as a desktop app."
       ],
-      "noMirror": "Copies of its older versions aren't set up yet."
+      "noMirror": "Its license notice asks that distributions use a different name and logo, so we don't host copies."
     },
     {
       "slug": "getcadcraft-cadcraft",
