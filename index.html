@@ -239,6 +239,9 @@ const BRAND = [
   ['brightwheel', '#5463d6'], // the indigo of brightwheel's site
   ['expensify', '#03d47c'], ['greenhouse', '#24a47f'], ['jobber', '#7db00e'], ['clio', '#036fe3'],
   ['square', '#006aff'], ['zoho', '#e42527'], ['freshbooks', '#0075dd'], ['notion', '#787774'],
+  ['microsoft office', '#d83b01'], // the orange-red of Microsoft Office
+  ['aseprite', '#7d8e98'],         // the slate of Aseprite's site header
+  ['cascadeur', '#009ee8'],        // the blue Cascadeur's site writes its name in
   ['paint', '#3ab6e5'], // last: "Substance Painter" also contains "paint" and matches its own entry first
 ];
 // Groups with no known brand color get a stable one derived from their name.
@@ -294,6 +297,11 @@ const PUBCOLOR = [
   [/^Ciuntuc BIM Studio$/i, '#dd798b'],  // the rose of its avatar
   [/^Formsmith$/i, '#0e69f1'],  // the blue of SketchForge's interface (its avatar is dark)
   [/^erythrofr$/i, '#039299'],  // the teal of ClothCraft's accent in daijro's playground (its avatar is mostly gray)
+  [/^nyblnet$/i, '#8966d9'],  // the purple of its avatar
+  [/^Aboard$/i, '#5000ff'],  // the violet of its avatar
+  [/^Dennylson Santos$/i, '#ff6a3d'],  // the coral of Hestia's site (the author's avatar is a photo)
+  [/^Asad Al-Badi$/i, '#56c9b8'],  // PixelCraft's accent in daijro's playground (the avatar is a photo)
+  [/^YalKouassi$/i, '#ca86df'],  // the lilac of its identicon
 ];
 const pubColorOf = name => (PUBCOLOR.find(([re]) => re.test(name)) || [])[1];
 

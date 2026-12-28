@@ -521,6 +521,12 @@
     },
     "zoom": {
       "name": "Zoom"
+    },
+    "aseprite": {
+      "name": "Aseprite"
+    },
+    "cascadeur": {
+      "name": "Cascadeur"
     }
   },
   "apps": [
@@ -959,6 +965,29 @@
         "You can start without an account. Signing in with Puter adds saving to your Puter cloud."
       ],
       "official": "https://presentation.puter.com/"
+    },
+    {
+      "slug": "bento",
+      "name": "Bento Slides",
+      "category": "office",
+      "type": "Presentations",
+      "clones": [
+        "powerpoint"
+      ],
+      "description": "A presentation editor that lives in a single HTML file, with morph transitions, built-in charts, live collaboration and PDF export.",
+      "by": {
+        "name": "nyblnet",
+        "url": "https://github.com/nyblnet",
+        "logo": "https://github.com/nyblnet.png?size=64"
+      },
+      "source": "https://github.com/nyblnet/bento",
+      "group": "PowerPoint",
+      "featured": 6,
+      "license": "MIT",
+      "official": "https://bento.page/slides/",
+      "notes": [
+        "No account. The app and your deck are one file: saving writes back to it, or downloads a new copy."
+      ]
     },
     {
       "slug": "everything-whiteboard",
@@ -2090,7 +2119,7 @@
         "logo": "/logos/municipal-robotics.svg",
         "logoWide": true
       },
-      "source": "https://github.com/ecto/vcad",
+      "source": "https://github.com/muni-works/vcad",
       "latest": null,
       "versions": [],
       "group": "Parametric CAD",
@@ -2432,7 +2461,7 @@
     },
     {
       "slug": "lightcraft-classic",
-      "name": "LightCraft Classic",
+      "name": "Chromaforge",
       "category": "creative",
       "type": "Photo editing",
       "clones": [
@@ -2444,13 +2473,14 @@
         "url": "https://github.com/emmertex",
         "logo": "https://github.com/emmertex.png?size=64"
       },
-      "source": "https://github.com/emmertex/lightcraft-classic",
+      "source": "https://github.com/emmertex/chromaforge",
       "group": "Lightroom Classic",
       "license": "MIT AND Apache-2.0",
       "official": "https://playground.daijro.dev/lightcraft-classic/",
       "officialBy": "daijro",
       "notes": [
-        "A fork of ArtCraft's LightCraft aimed at Lightroom Classic workflows."
+        "A fork of ArtCraft's LightCraft aimed at Lightroom Classic workflows.",
+        "Formerly called LightCraft Classic."
       ],
       "versionNotes": {
         "26.48.0": "Doesn't start: a bug in this release, fixed in 26.48.1."
@@ -2563,6 +2593,30 @@
       "noMirror": "The project's releases carry only desktop downloads, so there is no browser build of older versions to copy.",
       "latest": null,
       "versions": []
+    },
+    {
+      "slug": "hestia",
+      "name": "Hestia",
+      "category": "engineering",
+      "type": "BIM",
+      "clones": [
+        "revit"
+      ],
+      "description": "Building design for houses: walls, openings, floors, roofs and stairs in one model, with plans, sections, 3D views and drawing sheets.",
+      "by": {
+        "name": "Dennylson Santos",
+        "url": "https://github.com/engdennylsonsantos-cloud",
+        "logo": "https://github.com/engdennylsonsantos-cloud.png?size=64"
+      },
+      "source": "https://github.com/engdennylsonsantos-cloud/Hestia",
+      "group": "Autodesk Revit",
+      "license": "MIT",
+      "official": "https://www.hestiabim.com/app/",
+      "notes": [
+        "The website is in Portuguese; the app has an English interface.",
+        "Also available as a desktop app."
+      ],
+      "noMirror": "Copies of its older versions aren't set up yet."
     },
     {
       "slug": "getcadcraft-cadcraft",
@@ -3324,6 +3378,81 @@
         "The AI chat is optional and uses your own provider key or a local model."
       ],
       "noMirror": "The project's releases carry desktop installers and an npm package rather than a browser build, and its Pages site serves only the newest version, so there are no older web builds to host."
+    },
+    {
+      "slug": "tiny-little-office",
+      "name": "Tiny Little Office",
+      "category": "office",
+      "type": "Office suite",
+      "clones": [
+        "word",
+        "excel",
+        "powerpoint"
+      ],
+      "description": "Ten small office tools, including a word processor, spreadsheet, slides, drawing, diagrams and calendar, where the whole document lives in its link.",
+      "by": {
+        "name": "Aboard",
+        "url": "https://github.com/aboard-io",
+        "logo": "https://github.com/aboard-io.png?size=64"
+      },
+      "source": "https://github.com/aboard-io/tinylittleoffice",
+      "group": "Microsoft Office",
+      "license": "MIT",
+      "official": "https://tinylittleoffice.com/",
+      "notes": [
+        "No account. A document is kept in its link, so bookmark or copy the link to keep your work."
+      ],
+      "noMirror": "Copies of its older versions aren't set up yet."
+    },
+    {
+      "slug": "pixelcraft",
+      "name": "PixelCraft",
+      "category": "creative",
+      "type": "Pixel art",
+      "clones": [
+        "aseprite"
+      ],
+      "description": "A pixel art, sprite and animation editor in Rust, with frames, layers and tiles.",
+      "by": {
+        "name": "Asad Al-Badi",
+        "url": "https://github.com/asad-albadi",
+        "logo": "https://github.com/asad-albadi.png?size=64"
+      },
+      "source": "https://github.com/asad-albadi/PixelCraft",
+      "group": "Aseprite",
+      "license": "MIT",
+      "official": "https://playground.daijro.dev/pixelcraft/",
+      "officialBy": "daijro",
+      "notes": [
+        "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
+        "Also available as a desktop and Android app."
+      ],
+      "noMirror": "The project publishes no browser build (only desktop and Android downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
+    },
+    {
+      "slug": "humanmotioncraft",
+      "name": "HumanMotionCraft",
+      "category": "creative",
+      "type": "Animation",
+      "clones": [
+        "cascadeur"
+      ],
+      "description": "Pose and animate a human rig, with inverse kinematics, physics and AI in-betweening.",
+      "by": {
+        "name": "YalKouassi",
+        "url": "https://github.com/YalKouassi",
+        "logo": "https://github.com/YalKouassi.png?size=64"
+      },
+      "source": "https://github.com/YalKouassi/HumanMotionCraft",
+      "group": "Cascadeur",
+      "license": "GPL-3.0-or-later",
+      "official": "https://playground.daijro.dev/humanmotioncraft/",
+      "officialBy": "daijro",
+      "notes": [
+        "Early preview. Runs in the browser through daijro's playground, built from the project's latest code.",
+        "Also available for Windows."
+      ],
+      "noMirror": "The project publishes no browser build (only Windows downloads). daijro's playground compiles one from the latest code with its own patches, so there are no older web versions to host."
     }
   ]
 }
